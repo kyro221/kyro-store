@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glory Squad Party Carry</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+  background:#0b0b0f;
+  color:#eee;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* Animated Gold Glow Background */
+body::before{
+  content:"";
+  position:fixed;
+  width:1000px;
+  height:1000px;
+  background:radial-gradient(circle,#c9a22733,transparent 70%);
+  top:-300px;
+  left:-300px;
+  animation:moveGlow 10s ease-in-out infinite alternate;
+  z-index:-1;
+}
+
+@keyframes moveGlow{
+  from{transform:translate(0,0)}
+  to{transform:translate(150px,120px)}
+}
+
+/* Subtle Gold Dots */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:radial-gradient(#c9a22722 1px, transparent 1px);
+  background-size:50px 50px;
+  opacity:0.05;
+  z-index:-1;
+}
+
+/* HEADER */
+header{
+  padding:130px 20px 90px;
+  text-align:center;
+  background:linear-gradient(145deg,#0f0f14,#1a1a1f);
+  border-bottom:1px solid #222;
+}
+
+header h1{
+  font-size:60px;
+  font-weight:800;
+  letter-spacing:6px;
+  background:linear-gradient(90deg,#c9a227,#f5e6a8,#c9a227);
+  background-size:200%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shine 5s linear infinite;
+}
+
+@keyframes shine{
+  0%{background-position:0%}
+  100%{background-position:200%}
+}
+
+header p{
+  margin-top:20px;
+  color:#aaa;
+  font-size:15px;
+  letter-spacing:1px;
+}
+
+.btn{
+  margin-top:35px;
+  padding:14px 38px;
+  border-radius:40px;
+  border:1px solid #c9a227;
+  background:transparent;
+  color:#c9a227;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#c9a227;
+  color:#000;
+  box-shadow:0 0 30px #c9a22788;
+}
+
+/* SECTION */
+.section{
+  padding:90px 8%;
+  text-align:center;
+}
+
+.section h2{
+  font-size:34px;
+  margin-bottom:60px;
+  color:#c9a227;
+  letter-spacing:3px;
+}
+
+/* CARDS */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:35px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.card{
+  background:linear-gradient(145deg,#141419,#1c1c22);
+  padding:30px;
+  border-radius:22px;
+  border:1px solid #222;
+  position:relative;
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  border:1px solid #c9a227;
+  box-shadow:0 0 40px #c9a22722;
+}
+
+.badge{
+  position:absolute;
+  top:15px;
+  right:15px;
+  background:#c9a227;
+  color:#000;
+  font-size:11px;
+  padding:5px 12px;
+  border-radius:20px;
+  font-weight:600;
+}
+
+.card h3{
+  font-size:18px;
+  margin-bottom:12px;
+  color:#fff;
+}
+
+.price{
+  font-size:24px;
+  font-weight:700;
+  color:#c9a227;
+  margin:15px 0;
+}
+
+.features{
+  font-size:13px;
+  color:#999;
+  margin-bottom:20px;
+  line-height:1.7;
+}
+
+footer{
+  margin-top:70px;
+  padding:30px;
+  text-align:center;
+  border-top:1px solid #1f1f1f;
+  font-size:12px;
+  color:#666;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>GLORY SQUAD</h1>
+  <p>Elite Party Carry • Mythic Specialists • Secure & Professional</p>
+  <button class="btn" onclick="orderGeneral()">ORDER NOW</button>
+</header>
+
+<section class="section">
+  <h2>RANK BOOST SERVICES</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Epic → Legend</h3>
+      <div class="price">Rp 4.000 / Star</div>
+      <div class="features">
+        • High Win Rate Squad<br>
+        • Fast Push<br>
+        • Party Only
+      </div>
+      <button class="btn" onclick="order('Epic → Legend','Rp 4.000 / Star')">Order</button>
+    </div>
+
+    <div class="card">
+      <div class="badge">POPULAR</div>
+      <h3>Legend → Mythic</h3>
+      <div class="price">Rp 6.000 / Star</div>
+      <div class="features">
+        • Core Player Carry<br>
+        • 5-Man Coordination<br>
+        • Safe & Stable
+      </div>
+      <button class="btn" onclick="order('Legend → Mythic','Rp 6.000 / Star')">Order</button>
+    </div>
+
+    <div class="card">
+      <h3>Mythic → Mythic Honor</h3>
+      <div class="price">Rp 8.000 / Star</div>
+      <div class="features">
+        • High MMR Lobby<br>
+        • Advanced Strategy<br>
+        • Serious Push
+      </div>
+      <button class="btn" onclick="order('Mythic → Mythic Honor','Rp 8.000 / Star')">Order</button>
+    </div>
+
+    <div class="card">
+      <h3>Mythic Honor → Mythic Glory</h3>
+      <div class="price">Rp 10.000 / Star</div>
+      <div class="features">
+        • Immortal Level Squad<br>
+        • Competitive Tier<br>
+        • Elite Performance
+      </div>
+      <button class="btn" onclick="order('Mythic Honor → Mythic Glory','Rp 10.000 / Star')">Order</button>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © 2026 Glory Squad • Dark Gold Cinematic Edition
+</footer>
+
+<script>
+const phoneNumber = "6285183069500";
+
+function order(packageName, price){
+  const message = `🔥 GLORY SQUAD ORDER 🔥
+
+Package: ${packageName}
+Price: ${price}
+
+In-Game Name:
+User ID:
+Current Rank:
+Target Rank:
+Available Time:
+
+Payment: GoPay,BCA`;
+
+  const url = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(message);
+  window.open(url, "_blank");
+}
+
+function orderGeneral(){
+  const message = `🔥 GLORY SQUAD ORDER 🔥
+
+I want to order party carry.
+
+In-Game Name:
+User ID:
+Current Rank:
+Target Rank:
+Available Time:`;
+
+  const url = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(message);
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
